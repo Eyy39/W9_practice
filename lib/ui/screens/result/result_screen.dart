@@ -4,7 +4,11 @@ import '../../widgets/app_button.dart';
 import '../../widgets/result_item.dart';
 
 class ResultScreen extends StatelessWidget {
-  const ResultScreen({super.key, required this.onReStartPressed, required this.quiz, required this.selectedAnswers});
+  const ResultScreen(
+      {super.key,
+      required this.onReStartPressed,
+      required this.quiz,
+      required this.selectedAnswers});
 
   final VoidCallback onReStartPressed;
   final Quiz quiz;
@@ -12,8 +16,8 @@ class ResultScreen extends StatelessWidget {
 
   int get score {
     int total = 0;
-    for(int i = 0; i< quiz.questions.length; i++){
-      if(selectedAnswers[i] == quiz.questions[i].goodAnswer){
+    for (int i = 0; i < quiz.questions.length; i++) {
+      if (selectedAnswers[i] == quiz.questions[i].goodAnswer) {
         total++;
       }
     }
@@ -30,18 +34,12 @@ class ResultScreen extends StatelessWidget {
               style: const TextStyle(fontSize: 25, color: Colors.white)),
           const SizedBox(height: 30),
           // Reusable QuestionResultItem list
-          ListView.builder(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: quiz.questions.length,
-            itemBuilder: (context, index) {
-              return QuestionResultItem(
-                questionIndex: index,
-                question: quiz.questions[index],
-                playerAnswer: selectedAnswers[index],
-              );
-            },
-          ),
+          for (int i = 0; i < quiz.questions.length; i++)
+            QuestionResultItem(
+              questionIndex: i,
+              question: quiz.questions[i],
+              playerAnswer: selectedAnswers[i],
+            ),
           const SizedBox(height: 30),
           AppButton(
             "Restart Quiz",
