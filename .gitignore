@@ -1,0 +1,29 @@
+# Dart/Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Flutter plugin build artifacts
+*.iml
+.idea/
+.vscode/
+.fvm/
+.fvmflutter/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
